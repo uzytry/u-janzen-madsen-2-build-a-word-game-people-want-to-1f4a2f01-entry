@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEXICON HEIST — crack the vault with words</title>
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+
+<!-- ===== How to play ===== -->
+<section id="screen-howto" class="screen">
+  <div class="logo">LEXICON&nbsp;HEIST</div>
+  <p class="tagline">Crack the vault with words.</p>
+
+  <div class="howto-visual" aria-hidden="true">
+    <div class="sample-vault">
+      <span class="vault-slot revealed">D</span>
+      <span class="vault-slot">?</span>
+      <span class="vault-slot revealed">A</span>
+      <span class="vault-slot">?</span>
+      <span class="vault-slot revealed">O</span>
+      <span class="vault-slot">?</span>
+      <span class="vault-slot">?</span>
+    </div>
+    <div class="sample-tiles">
+      <span class="tile sample">G</span><span class="tile sample">O</span><span class="tile sample">L</span><span class="tile sample">D</span>
+    </div>
+  </div>
+
+  <ol class="rules">
+    <li><strong>Build words</strong> of 4+ letters from the 9 tiles — click tiles or just type.</li>
+    <li><strong>Every real word scores</strong> and flips one letter of the vault's secret word face-up.</li>
+    <li><strong>Chain words</strong> without a miss to raise your combo multiplier, up to ×5. A wrong word breaks it.</li>
+    <li><strong>Crack the vault</strong> by guessing the secret word: big bonus, then a harder vault.</li>
+    <li><strong>Beat the clock.</strong> A wrong guess costs 5 seconds. When time runs out, the heist ends.</li>
+  </ol>
+
+  <p class="controls-line"><strong>Controls:</strong> click or type letters · <strong>Enter</strong> plays a word · <strong>Backspace</strong> undoes · <strong>Esc</strong> clears</p>
+  <p class="controls-line"><strong>Scoring:</strong> a word scores letters² × combo · vault bonus = 500 + 10 per second left</p>
+
+  <button id="btn-start" class="big-button" type="button">START THE HEIST</button>
+  <p class="footnote">Round 1: a 7-letter secret, 90 seconds · Round 2: 8 letters, 75 seconds</p>
+</section>
+
+<!-- ===== The round ===== -->
+<section id="screen-play" class="screen hidden">
+  <header class="play-header">
+    <div class="play-title">LEXICON HEIST</div>
+    <div class="stats">
+      <div class="stat"><span>Score</span><strong id="stat-score">0</strong></div>
+      <div class="stat"><span>Combo</span><strong id="stat-combo">×1</strong></div>
+      <div class="stat"><span id="stat-round">Round 1</span></div>
+      <button id="btn-help" class="small-button" type="button">Rules</button>
+    </div>
+  </header>
+
+  <div class="timer-row">
+    <div class="timer-track"><div id="timer-fill"></div></div>
+    <div id="timer-text">90s</div>
+  </div>
+
+  <div class="vault-panel">
+    <div id="vault-door" aria-hidden="true"><div class="vault-hub"></div></div>
+    <div class="vault-side">
+      <div id="vault-letters"></div>
+      <div id="vault-status">0 of 7 letters revealed</div>
+    </div>
+  </div>
+
+  <p id="message" class="message message-info">Build a word of 4+ letters from the tiles.</p>
+
+  <div class="word-stage">
+    <div id="current-word">· · ·</div>
+    <div id="float-layer"></div>
+  </div>
+
+  <div id="tiles"></div>
+
+  <div class="controls">
+    <button id="btn-enter" class="action-button primary" type="button">PLAY WORD</button>
+    <button id="btn-clear" class="action-button" type="button">Clear</button>
+    <button id="btn-shuffle" class="action-button" type="button">Shuffle</button>
+  </div>
+
+  <div class="crack-panel">
+    <label for="crack-input">Know the secret?</label>
+    <input id="crack-input" type="text" placeholder="Type the secret" autocomplete="off" maxlength="12">
+    <button id="btn-crack" class="action-button crack" type="button">CRACK THE VAULT</button>
+  </div>
+
+  <div class="found-panel">
+    <div class="found-header"><span>Loot words</span><span id="found-count">0 found</span></div>
+    <div id="found-list"></div>
+  </div>
+
+  <div id="cracked-panel" class="hidden">
+    <div class="cracked-card">
+      <div class="cracked-title">VAULT CRACKED!</div>
+      <div id="cracked-bonus">+500 bonus</div>
+      <p id="cracked-next">Round 2: an 8-letter secret, 75 seconds.</p>
+      <button id="btn-next-round" class="big-button" type="button">NEXT VAULT →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section id="screen-results" class="screen hidden">
+  <div class="results-door" aria-hidden="true"><div class="vault-hub"></div></div>
+  <div id="results-title">HEIST COMPLETE</div>
+  <p id="results-sub"></p>
+  <div id="results-grid"></div>
+  <p id="results-secret"></p>
+  <button id="btn-again" class="big-button" type="button">PLAY AGAIN</button>
+</section>
+
+</body>
+</html>
